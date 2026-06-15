@@ -1,0 +1,6 @@
+[thresholds]
+cpu_percent = 80.0
+memory_bytes = 524288000
+
+[collection]
+interval_secs = 5

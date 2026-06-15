@@ -1,8 +1,10 @@
 [package]
-name = "SysPulse"
+name = "process-monitor"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
 
 [dependencies]
-chrono = "0.4.45"
-sysinfo = "0.39.3"
+sysinfo = "0.32"
+chrono = { version = "0.4", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
