@@ -1,9 +1,10 @@
 use chrono::Utc;
 use sysinfo::System;
 use super::metrics::ProcessSnapshot;
-
 pub fn collect_processes()->Vec<ProcessSnapshot>{
     let mut system = System::new_all();
+    system.refresh_all();
+    std::thread::sleep(sysinfo::MINIMUM_CPU_UPDATE_INTERVAL);
     system.refresh_all();
     let mut snapshots= Vec::new();
     for (pid,process) in system.processes(){
